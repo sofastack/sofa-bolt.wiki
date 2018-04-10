@@ -1,1 +1,1 @@
-SOFA-Bolt Wiki
+SOFABolt Wiki
