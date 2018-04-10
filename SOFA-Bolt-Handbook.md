@@ -3,7 +3,7 @@
 <dependency>
   <groupId>com.alipay.sofa</groupId>
   <artifactId>bolt</artifactId>
-  <version>${VERSION}</version>
+  <version>${version}</version>
 </dependency>
 ```
 > check [release note](https://github.com/alipay/sofa-bolt/releases) for version
