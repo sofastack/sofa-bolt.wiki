@@ -6,9 +6,9 @@
   <version>${VERSION}</version>
 </dependency>
 ```
-> check [release note] for version
+> check [release note](https://github.com/alipay/sofa-bolt/releases) for version
 
-### 基础功能 - [示例demo]()
+### 基础功能 - [示例demo](https://github.com/alipay/sofa-bolt/tree/master/src/test/java/com/alipay/remoting/demo)
 1. 客户端与服务端初始化
 2. 实现用户处理器
 2. 实现连接事件处理器
