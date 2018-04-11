@@ -8,12 +8,12 @@
 ```
 > check [release note](https://github.com/alipay/sofa-bolt/releases) for version
 
-### 基础功能
-1. 实现用户处理器
+# 1. 基础功能
+## 1.1 实现用户请求处理器
 我们提供了两种用户请求处理器，SyncUserProcessor 与 AsyncUserProcessor。
 二者的区别在于，前者需要在当前处理线程以return返回值的形式返回处理结果；而后者，有一个 AsyncContext 存根，可以在当前线程，也可以在异步线程，调用 `sendResponse` 方法返回处理结果。示例可参考如下两个类：
-  * [同步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/SimpleServerUserProcessor.java)
-  * [异步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/AsyncServerUserProcessor.java)
+   * [同步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/SimpleServerUserProcessor.java)
+   * [异步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/AsyncServerUserProcessor.java)
 2. 实现连接事件处理器
   * [处理连接建立事件](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/CONNECTEventProcessor.java)
   * [处理连接断开事件](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/DISCONNECTEventProcessor.java)
