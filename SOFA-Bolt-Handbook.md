@@ -9,16 +9,16 @@
 > check [release note](https://github.com/alipay/sofa-bolt/releases) for version
 
 # 1. 基础功能
-## 1.1 实现用户请求处理器
+## 1.1 实现用户请求处理器 (UserProcessor)
 我们提供了两种用户请求处理器，SyncUserProcessor 与 AsyncUserProcessor。
 二者的区别在于，前者需要在当前处理线程以return返回值的形式返回处理结果；而后者，有一个 AsyncContext 存根，可以在当前线程，也可以在异步线程，调用 `sendResponse` 方法返回处理结果。示例可参考如下两个类：
    * [同步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/SimpleServerUserProcessor.java)
    * [异步请求处理器](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/AsyncServerUserProcessor.java)
-## 1.2 实现连接事件处理器
+## 1.2 实现连接事件处理器 (ConnectionEventProcessor)
 我们提供了两种事件监听，建连事件（ConnectionEventType.CONNECT）与断连事件（ConnectionEventType.CLOSE），用户可以创建自己的事件处理器，并注册到客户端或者服务端。客户端与服务端，都可以监听到各自的建连与断连事件。
   * [处理连接建立事件](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/CONNECTEventProcessor.java)
   * [处理连接断开事件](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/common/DISCONNECTEventProcessor.java)
-## 1.3 客户端与服务端初始化
+## 1.3 客户端与服务端初始化 (RpcClient，RpcServer)
 我们提供了一个 RpcClient 与 RpcServer，经过简单的必要功能初始化，或者功能开关，即可使用。一个最简单的例子如下：
   * [客户端初始化示例](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/demo/RpcClientDemoByMain.java)
   * [服务端初始化示例](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/demo/RpcServerDemoByMain.java)
@@ -45,8 +45,12 @@ SOFABolt 只依赖 SLF4J 作为日志门面。同时提供了 log4j、log4j2、l
 关于日志依赖，可以参考[日志实现依赖参考](log_implementation_jar)
 
 # 2. 进阶功能
-1. 双工通信
+## 2.1 双工通信
+除了服务端可以注册用户请求处理器，我们的客户端也可以注册用户请求处理器。此时，服务端就可以发起对客户端的调用，也可以使用 [1.4](14-基础通信模型) 提到了任何一种通信模型。
+   * [使用 Connection 对象的双工通信](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/demo/BasicUsageDemoByJunit.java#L223)，注意使用 Connection 对象的双工通信，服务端需要通过事件监听处理器或者用户请求处理器，自己保存好 Connection 对象。
+   * [使用 Address 的双工通信](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/demo/BasicUsageDemoByJunit.java#L263)，注意使用 Address 方式的双工通信，需要在初始化 RpcServer 时，打开 manageConnection 开关，表示服务端会根据客户端发起的建连，维护一份地址与连接的映射关系。默认不需要双工通信的时候，这个功能是关闭的。
 2. 建立多连接与连接预热
+通常来说，点对点的直连通信，客户端和服务端，一个 IP 一个连接对象就够用了。不管是吞吐能力还是并发度，都能满足一般业务的通信需求。而有一些场景，比如不是点对点直连通信，而是经过了 LVS VIP，或者 F5 设备的连接，此时，为了负载均衡和容错，会针对一个 URL 地址建立多个连接。我们提供如下方式来建立多连接，即发起调用时传入的 URL 增加如下参数 `127.0.0.1:12200?_CONNECTIONNUM=30&_CONNECTIONWARMUP=true`，表示针对这个 IP 地址，需要建立30个连接，同时需要预热连接。
 3. 自动断连与重连
 4. 自定义序列化与反序列化器
 
