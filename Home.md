@@ -77,7 +77,7 @@ SOFABolt 只依赖 SLF4J 作为日志门面。同时提供了 log4j、log4j2、l
   client.enableConnectionMonitorSwitch();
   ```
 
-## 2.5 自定义序列化与反序列化器
+## 2.5 序列化与反序列化器
 默认序列化和反序列化目前我们推荐使用的是 Hessian，但考虑到不同的场景需求，我们支持默认序列化器的扩展，以及自定义序列化器的功能特性。
    * 扩展序列化器：实现一个继承 Serializer 的序列化器，然后通过 SerializerManager 注册，指定一个 index。使用示例如下：
    
