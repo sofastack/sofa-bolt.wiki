@@ -119,7 +119,7 @@ SOFABolt 只依赖 SLF4J 作为日志门面。同时提供了 log4j、log4j2、l
    ```
     @Override
     public boolean timeoutDiscard() {
-        return this.timeoutDiscard;
+        return false;// true表示开启自动丢弃，false表示关闭自动丢弃，用户在之后的处理processor里，可自行决策
     }
    ```
 
