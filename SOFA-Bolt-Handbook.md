@@ -138,4 +138,4 @@ SOFABolt 只依赖 SLF4J 作为日志门面。同时提供了 log4j、log4j2、l
    ```
 
 ## 3.3 定制协议
-对于通信类型比较简单的场景，我们直接复用 RPC 通信协议，使用对应的通信类型，就能解决大部分问题。而有一些场景，比如消息中间件，数据库中间件等，有自己私有的通信协议，以及大量的请求命令类型，此时就需要从头来定制协议。关于自定义协议，需要做的事情比较多，目前可以参考RPC实现：[示例](https://github.com/alipay/sofa-bolt/tree/master/src/main/java/com/alipay/remoting/rpc)
+对于通信类型比较简单的场景，我们直接复用 RPC 通信协议，使用对应的通信类型，就能解决大部分问题。而有一些场景，比如消息中间件，数据库中间件等，有自己私有的通信协议，以及大量的请求命令类型，此时就需要从头来定制协议。此时将 SOFABolt 用作一个协议框架和具备基础通信功能的组件，比如基础通信模型、连接管理等功能是可以复用的；而协议相关的部分需要自己来开发和实现，可以参考 RPC 协议实现的内容：[示例](https://github.com/alipay/sofa-bolt/tree/master/src/main/java/com/alipay/remoting/rpc)。
