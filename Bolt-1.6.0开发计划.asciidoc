@@ -1,0 +1,33 @@
+### Bolt Version 1.6.0 整体目标
+
+* 统一生命周期组件
+* 抽象并沉淀网络组件的API
+
+### 统一生命周期组件
+
+在当前的Bolt版本中，管理组件的生命周期相关的API命名并不统一，比如：
+
+* ReconnectManager不需要启动或者初始化，关闭方法为stop
+* DefaultConnectionMonitor初始化方法为start，关闭的方法为destroy
+* RpcClient初始化方法为init，关闭的方法为shutdown
+* RpcTaskScanner初始化的方法为start，关闭方法为shutdown
+
+期望在1.6.0版本里，统一所有组件的生命周期接口：
+
+* 对于有生命周期的组件，即使用前需要进行初始化，使用完毕需要释放资源的，统一提供start/shutdown接口
+
+### 抽象并沉淀网络组件的API
+
+Bolt中remoting类是网络操作的主要入口，目前以抽象类的形式提供，后续希望对方法进行收敛，暴露对应的接口：
+
+* 标准化，规范使用
+* 沉淀接口，保持稳定
+* 收敛入口，便于内部的代码迭代
+
+*比如当前ReconnectManager类，提供了public的addCancelUrl方法，但是这个方法在Bolt项目中没有调用：*
+
+* *IDE会给出警告*
+* *给用户造成困惑：这个方法可否删除？*
+
+期望在1.6.0版本中解决以上的问题，抽象出一套稳定的API，便于用户使用、提升代码可读性，同时也为后续的迭代打下基础。
+
