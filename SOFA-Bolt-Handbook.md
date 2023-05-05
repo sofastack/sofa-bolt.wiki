@@ -104,6 +104,12 @@ SOFABolt 只依赖 SLF4J 作为日志门面。同时提供了 log4j、log4j2、l
    * 自定义序列化器：实现一个 CustomSerializer 类，可以针对 Header，Content 做自定义的序列化和反序列化。同时我们在接口上提供了 InvokeContext，因此序列化和反序列化的逻辑，可以根据请求上下文来做动态的调整
       * [使用示例](https://github.com/alipay/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/rpc/serializer/CustomSerializerCodecTest.java#L133)
 
+## 2.6 顺序消息
+如果你有顺序处理消息的场景，可以参考如下实现：
+   * 客户端：发送的顺序消息使用相同的connection
+   * 服务端：1）消息处理的processor使用一个线程的线程池；2）关闭批量消息处理功能
+   * 详细见 [使用示例](https://github.com/sofastack/sofa-bolt/blob/master/src/test/java/com/alipay/remoting/demo/FifoDemoByMain.java)
+
 # 3. 高级功能
 ## 3.1 开启IO线程处理机制
 默认情况下，我们使用最佳实践的线程模型来处理请求，即尽可能少的占用 IO 线程，但有一些场景，比如计算过程非常简单，希望减少线程切换，尽可能大的增加 IO 吞吐量的场景。此时我们提供了一个开关，来让业务处理也在 IO 线程执行。
